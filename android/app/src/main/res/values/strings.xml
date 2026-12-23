@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">StorySprout 绘本跟读</string>
+    <string name="btn_server">服务器</string>
+    <string name="btn_refresh">刷新</string>
+</resources>

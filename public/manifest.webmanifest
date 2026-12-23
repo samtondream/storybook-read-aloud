@@ -1,0 +1,10 @@
+{
+  "name": "StorySprout 英文绘本跟读",
+  "short_name": "StorySprout",
+  "description": "面向学生的英文绘本逐句跟读训练应用，支持美式与英式纯正示范发音。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffbf2",
+  "theme_color": "#ff7a45",
+  "lang": "zh-CN"
+}

@@ -1,0 +1,90 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: ["main"]
+    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      server_url:
+        description: "Optional default Render/Cloud server URL embedded in APK (leave empty for offline-first + configurable)"
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Bundle web app into Android assets
+        run: |
+          rm -rf android/app/src/main/assets/www
+          mkdir -p android/app/src/main/assets
+          cp -R public android/app/src/main/assets/www
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle 8.9
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Generate release signing keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore "${RUNNER_TEMP}/storysprout-release.jks" \
+            -alias storysprout \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -storepass storysprout123 \
+            -keypass storysprout123 \
+            -dname "CN=StorySprout, OU=Education, O=StorySprout, L=Chengdu, S=Sichuan, C=CN"
+
+      - name: Build signed Release APK
+        working-directory: android
+        env:
+          KEYSTORE_PATH: ${{ runner.temp }}/storysprout-release.jks
+          KEYSTORE_PASSWORD: storysprout123
+          KEY_ALIAS: storysprout
+          KEY_PASSWORD: storysprout123
+          STORYSPROUT_SERVER_URL: ${{ inputs.server_url || '' }}
+        run: |
+          gradle assembleRelease --no-daemon
+
+      - name: Stage APK artifact
+        run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/release/app-release.apk dist/StorySprout-android.apk
+          ls -lh dist/StorySprout-android.apk
+
+      - name: Upload APK build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: StorySprout-android-apk
+          path: dist/StorySprout-android.apk
+
+      - name: Publish APK to GitHub Release (android-latest)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view android-latest >/dev/null 2>&1; then
+            gh release upload android-latest dist/StorySprout-android.apk --clobber
+          else
+            gh release create android-latest dist/StorySprout-android.apk \
+              --title "StorySprout Android APK (Latest)" \
+              --notes "直接下载 StorySprout-android.apk 安装到安卓手机。内置完整离线绘本与美式/英式朗读，点击右上角「🌐 服务器」可随时填入你的 Render 公网地址开启 ElevenLabs V4、世界大模型与照片定制绘本。"
+          fi

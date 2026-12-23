@@ -1,0 +1,11 @@
+<resources>
+    <style name="Theme.StorySprout" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#FF7A45</item>
+        <item name="colorPrimaryVariant">#E86430</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#2E8B8B</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+        <item name="android:statusBarColor">#FF7A45</item>
+        <item name="android:windowBackground">#FFFBF2</item>
+    </style>
+</resources>

@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#ff7a45" />
+  <title>StorySprout · 英文绘本逐句跟读乐园</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/styles/main.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand" id="brandHomeBtn" role="button" tabindex="0">
+        <div class="brand-logo" aria-hidden="true">📖</div>
+        <div>
+          <div class="brand-title">StorySprout 绘本跟读</div>
+          <div class="brand-subtitle">逐句朗读 · 闯关解锁 · 快乐学英语</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="主导航">
+        <button class="nav-tab active" data-tab="library" id="tabLibrary">
+          <span>📚</span> 我的书架
+        </button>
+        <button class="nav-tab" data-tab="reader" id="tabReader">
+          <span>🎙️</span> 绘本跟读
+        </button>
+        <button class="nav-tab" data-tab="import" id="tabImport">
+          <span>📥</span> 导入绘本
+        </button>
+        <button class="nav-tab" data-tab="create" id="tabCreate">
+          <span>✨</span> 生成绘本
+        </button>
+      </nav>
+
+      <div class="topbar-utilities">
+        <button type="button" class="btn btn-ghost btn-sm" id="openAiModalBtn" title="配置世界大模型 (Gemini / GPT / Claude / DeepSeek)">
+          🤖 AI 模型
+        </button>
+        <button type="button" class="btn btn-secondary btn-sm" id="openShareModalBtn" title="生成二维码或链接分享给朋友">
+          📤 分享给朋友
+        </button>
+      </div>
+    </header>
+
+    <div id="toastArea" class="toast-area" aria-live="polite"></div>
+
+    <main class="main-content">
+      <!-- TAB 1: LIBRARY -->
+      <section id="view-library" class="view-panel active">
+        <div class="hero-banner">
+          <div>
+            <h1>选一本英文绘本，开始今天的声音冒险吧！</h1>
+            <p>按顺序朗读每一句，通过准确度校验就能解锁下一句，还能自己导入或一键生成专属绘本。</p>
+          </div>
+          <div class="hero-actions">
+            <button class="btn btn-secondary" id="quickGoImportBtn">📥 导入现有绘本</button>
+            <button class="btn btn-primary" id="quickGoCreateBtn">✨ 自动生成绘本</button>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2>绘本馆藏</h2>
+          <span class="section-hint" id="libraryCountHint"></span>
+        </div>
+
+        <div id="libraryGrid" class="library-grid"></div>
+      </section>
+
+      <!-- TAB 2: READER -->
+      <section id="view-reader" class="view-panel">
+        <div class="reader-topbar card">
+          <div class="reader-book-meta">
+            <button class="btn btn-ghost btn-sm" id="backToLibraryBtn">← 返回书架</button>
+            <div>
+              <div class="reader-title-row">
+                <h2 id="readerBookTitle">绘本标题</h2>
+                <span class="badge badge-age" id="readerAgeBadge">6-8岁</span>
+                <span class="badge badge-diff" id="readerDiffBadge">进阶</span>
+                <span class="badge badge-vocab" id="readerVocabBadge">A1</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="reader-progress-wrap">
+            <div class="reader-progress-stats">
+              <span id="readerProgressText">已完成 0 / 0 句 (0%)</span>
+              <span class="star-pill" id="readerStarsText">⭐ 0 / 0</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="readerProgressFill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="reader-settings">
+            <button class="btn btn-ghost btn-sm" id="toggleSoundBtn" title="提示音效开关">🔔 音效开</button>
+            <button class="btn btn-ghost btn-sm" id="resetProgressBtn" title="重新开始本书跟读">↺ 重置进度</button>
+          </div>
+        </div>
+
+        <div class="reader-stage">
+          <!-- Left: Illustration & Vocab -->
+          <div class="reader-visual-col card">
+            <div class="page-header-bar">
+              <span class="page-pill" id="readerPagePill">第 1 / 5 页</span>
+              <span class="plot-pill" id="readerPlotPill">情节：开端</span>
+            </div>
+            <div class="scene-title-label" id="readerSceneTitle">Scene Title</div>
+            <div class="illustration-frame" id="readerIllustration"></div>
+
+            <div class="vocab-box">
+              <div class="vocab-box-head">
+                <span>💡 本页词汇难度：<strong id="readerPageVocabLevel">基础</strong></span>
+                <span class="vocab-tip">点击单词可听发音</span>
+              </div>
+              <div class="vocab-chips" id="readerKeyWords"></div>
+            </div>
+          </div>
+
+          <!-- Right: Sequential Sentence Practice -->
+          <div class="reader-practice-col card">
+            <div class="sentence-stepper-head">
+              <span class="stepper-label">本页句子关卡</span>
+              <div class="sentence-pills" id="sentencePills"></div>
+            </div>
+
+            <div class="sentence-card">
+              <div class="sentence-status-row">
+                <span class="sentence-index-tag" id="sentenceIndexTag">第 1 句</span>
+                <span class="sentence-pass-tag" id="sentencePassTag">待跟读</span>
+              </div>
+
+              <div class="target-sentence" id="targetSentenceBox" aria-live="polite"></div>
+
+              <div class="chinese-hint-row">
+                <p class="chinese-hint-text" id="chineseHintText"></p>
+                <div class="hint-row-actions">
+                  <button class="btn btn-link btn-sm" id="aiExplainBtn">💡 AI 讲讲这句</button>
+                  <button class="btn btn-link btn-sm" id="toggleHintBtn">隐藏中文提示</button>
+                </div>
+              </div>
+              <div id="aiExplainCard" class="ai-explain-card hidden"></div>
+            </div>
+
+            <div class="practice-controls">
+              <div class="pronunciation-bar" aria-label="示范发音口音与音色设置">
+                <div class="accent-segmented" role="group" aria-label="口音选择">
+                  <button type="button" class="accent-btn active" id="accentUsBtn" data-accent="en-US">🇺🇸 美式 US</button>
+                  <button type="button" class="accent-btn" id="accentUkBtn" data-accent="en-GB">🇬🇧 英式 UK</button>
+                </div>
+                <select id="voiceStyleSelect" class="select-sm" title="选择示范朗读音色">
+                  <option value="story">绘本童声</option>
+                  <option value="clear">清晰女声</option>
+                  <option value="male">温暖男声</option>
+                </select>
+                <select id="voiceToneSelect" class="select-sm" title="ElevenLabs V4 语气表达">
+                  <option value="auto">🎭 自动情节语气</option>
+                  <option value="story">温暖讲故事</option>
+                  <option value="cheerful">欢快鼓励</option>
+                  <option value="whisper">神秘悄悄话</option>
+                  <option value="excited">惊喜兴奋</option>
+                  <option value="neutral">标准无标签</option>
+                </select>
+                <button type="button" class="btn btn-ghost btn-sm" id="testAccentBtn" title="试听所选口音与音色">🎧 试听口音</button>
+                <span class="voice-engine-badge" id="voiceEngineBadge">⚡ V4 / 神经网络</span>
+              </div>
+
+              <div class="practice-action-row">
+                <div class="audio-demo-group">
+                  <button class="btn btn-secondary" id="listenDemoBtn">🔊 听示范朗读</button>
+                  <button class="btn btn-ghost btn-sm" id="toggleSpeedBtn">语速: 0.9x</button>
+                </div>
+
+                <div class="mic-action-group">
+                  <button class="btn btn-record" id="recordBtn">
+                    <span class="mic-dot"></span>
+                    <span id="recordBtnLabel">🎤 开始跟读</span>
+                  </button>
+                  <button class="btn btn-ghost btn-sm" id="toggleManualInputBtn">⌨️ 无麦克风练习</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="liveInterimBox" class="interim-box hidden">
+              <span class="wave-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span id="liveInterimText">正在倾听你的英文朗读...</span>
+            </div>
+
+            <div id="manualPracticeBox" class="manual-practice-box hidden">
+              <label for="manualTranscriptInput" class="manual-label">
+                模拟/无麦克风练习（输入或粘贴你朗读的英文句子，走相同准确度校验）：
+              </label>
+              <div class="manual-input-row">
+                <input
+                  type="text"
+                  id="manualTranscriptInput"
+                  class="text-input"
+                  placeholder="输入英文句子后点击“提交校验”..."
+                />
+                <button class="btn btn-primary" id="submitManualBtn">提交校验</button>
+              </div>
+            </div>
+
+            <div id="feedbackCard" class="feedback-card hidden" aria-live="polite">
+              <div class="feedback-header">
+                <div>
+                  <div class="feedback-title" id="feedbackTitle"></div>
+                  <div class="feedback-detail" id="feedbackDetail"></div>
+                </div>
+                <div class="feedback-score-badge" id="feedbackScoreBadge">0%</div>
+              </div>
+
+              <div class="accuracy-meter">
+                <div class="accuracy-meter-fill" id="accuracyMeterFill" style="width: 0%"></div>
+                <div class="accuracy-threshold-marker" id="accuracyThresholdMarker" style="left: 75%"></div>
+              </div>
+
+              <div class="recognized-line">
+                <span>识别结果：</span>
+                <strong id="recognizedTranscriptText">-</strong>
+              </div>
+
+              <ul class="feedback-tips" id="feedbackTipsList"></ul>
+
+              <div class="feedback-actions">
+                <button class="btn btn-secondary btn-sm" id="retrySentenceBtn">🔁 再读一次</button>
+                <button class="btn btn-ghost btn-sm" id="aiCoachBtn">🤖 AI 教练点评</button>
+                <button class="btn btn-primary btn-sm hidden" id="quickNextAfterPassBtn">进入下一句 →</button>
+              </div>
+              <div id="aiCoachCard" class="ai-coach-card hidden"></div>
+            </div>
+
+            <div class="reader-nav-footer">
+              <button class="btn btn-ghost" id="prevSentenceBtn">← 上一句</button>
+              <div class="threshold-selector">
+                <label for="thresholdSelect">过关标准</label>
+                <select id="thresholdSelect" class="select-sm">
+                  <option value="auto">按难度自动</option>
+                  <option value="65">宽松 (65%)</option>
+                  <option value="75">标准 (75%)</option>
+                  <option value="85">严格 (85%)</option>
+                </select>
+              </div>
+              <button class="btn btn-primary" id="nextSentenceBtn">下一句 →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="page-strip card" id="readerPageStrip"></div>
+      </section>
+
+      <!-- TAB 3: IMPORT -->
+      <section id="view-import" class="view-panel">
+        <div class="panel-grid-2">
+          <div class="card form-card">
+            <div class="card-head">
+              <h2>📥 导入现有绘本</h2>
+              <p>支持 TXT、Markdown、JSON、CSV 格式，自动拆分为绘本页面、句子与词汇难度。</p>
+            </div>
+
+            <div class="template-bar">
+              <span>示例模板：</span>
+              <button class="btn btn-ghost btn-sm" data-template="text">TXT 分页示例</button>
+              <button class="btn btn-ghost btn-sm" data-template="markdown">Markdown 示例</button>
+              <button class="btn btn-ghost btn-sm" data-template="json">JSON 示例</button>
+              <button class="btn btn-ghost btn-sm" data-template="csv">CSV 示例</button>
+            </div>
+
+            <div class="drop-zone" id="importDropZone">
+              <input type="file" id="importFileInput" accept=".txt,.md,.markdown,.json,.csv" hidden />
+              <p>将 <code>.txt</code> / <code>.md</code> / <code>.json</code> / <code>.csv</code> 文件拖到这里，或</p>
+              <button class="btn btn-secondary btn-sm" id="pickImportFileBtn">选择本地文件</button>
+              <span class="file-name-hint" id="importFileName"></span>
+            </div>
+
+            <div class="form-row-3">
+              <div class="field">
+                <label for="importTitle">绘本标题（可选覆盖）</label>
+                <input type="text" id="importTitle" class="text-input" placeholder="自动从内容识别" />
+              </div>
+              <div class="field">
+                <label for="importAge">适合年龄段</label>
+                <select id="importAge" class="text-input">
+                  <option value="">自动/默认 (6-8岁)</option>
+                  <option value="3-5">3-5 岁</option>
+                  <option value="6-8">6-8 岁</option>
+                  <option value="9-12">9-12 岁</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="importDifficulty">难度等级</label>
+                <select id="importDifficulty" class="text-input">
+                  <option value="">自动/默认 (进阶)</option>
+                  <option value="beginner">基础 Beginner</option>
+                  <option value="intermediate">进阶 Intermediate</option>
+                  <option value="advanced">挑战 Advanced</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="importRawText">绘本原文内容（支持用 <code>Page 1</code> / <code>第1页</code> 分页，用 <code>|</code> 附带中文提示）</label>
+              <textarea
+                id="importRawText"
+                class="textarea-input"
+                rows="10"
+                placeholder="例如：&#10;Title: Sunny Park&#10;Page 1&#10;Tom walks in the sunny park. | Tom 在阳光明媚的公园散步。&#10;He sees a happy puppy. | 他看见一只开心的小狗。"
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-secondary" id="previewImportBtn">🔍 解析预览</button>
+              <button class="btn btn-ghost" id="aiAdaptImportBtn">✨ AI 智能改编适龄绘本</button>
+              <button class="btn btn-primary" id="confirmImportBtn" disabled>导入并开始跟读 →</button>
+            </div>
+            <p id="importErrorMsg" class="error-banner hidden"></p>
+          </div>
+
+          <div class="card preview-card">
+            <div class="card-head">
+              <h2>📋 解析结果预览</h2>
+              <p>确认页码划分、逐句拆分与词汇难度后即可导入书架。</p>
+            </div>
+            <div id="importPreviewContainer" class="preview-empty">
+              在左侧粘贴内容或点击“示例模板”，然后点击“解析预览”。
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: AUTO CREATE & PHOTO STUDIO -->
+      <section id="view-create" class="view-panel">
+        <div class="create-mode-bar card">
+          <button type="button" class="btn btn-primary btn-sm" id="createModePhotoBtn">📸 照片定制专属绘本（卡通形象 + 故事 + 插画）</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="createModeTopicBtn">📝 纯主题快速生成</button>
+        </div>
+
+        <div class="panel-grid-2">
+          <div class="card form-card">
+            <!-- Mode A: Photo-to-Cartoon Storybook Studio -->
+            <div id="photoStudioFormPanel">
+              <div class="card-head">
+                <h2>📸 上传照片 · AI 定制专属卡通绘本</h2>
+                <p>上传孩子照片，AI 先设计专属卡通主角形象，再自动编写适龄故事并绘制每页插画。</p>
+              </div>
+
+              <div class="photo-upload-box" id="photoDropZone">
+                <input type="file" id="childPhotoInput" accept="image/png,image/jpeg,image/webp" hidden />
+                <div class="photo-preview-ring" id="photoThumbPreview">📷</div>
+                <div class="photo-upload-info">
+                  <button type="button" class="btn btn-secondary btn-sm" id="pickChildPhotoBtn">选择或拍摄孩子照片</button>
+                  <p class="photo-privacy-note">🔒 隐私保护：原始照片仅在本次生成时用于特征提取与造型设计，服务端不会保存原图。</p>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="photoChildName">孩子英文名 / 小主角名</label>
+                  <input type="text" id="photoChildName" class="text-input" placeholder="如：Leo / Mia（留空默认 Sunny）" />
+                </div>
+                <div class="field">
+                  <label for="photoArtStyle">卡通插画风格</label>
+                  <select id="photoArtStyle" class="text-input">
+                    <option value="watercolor" selected>🎨 温暖水彩绘本风</option>
+                    <option value="pixar3d">🧸 3D 萌系动画风</option>
+                    <option value="crayon">🖍️ 童趣蜡笔手绘风</option>
+                    <option value="anime">🌿 治愈手绘动画风</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="photoTopic">故事主题（中英文皆可）</label>
+                <input type="text" id="photoTopic" class="text-input" placeholder="例如：太空冒险、森林魔法、海底寻宝" />
+                <div class="topic-chips">
+                  <button type="button" class="chip-btn photo-chip" data-photo-topic="太空冒险">🚀 太空冒险</button>
+                  <button type="button" class="chip-btn photo-chip" data-photo-topic="森林小动物">🦊 森林小动物</button>
+                  <button type="button" class="chip-btn photo-chip" data-photo-topic="海底奇遇">🐳 海底奇遇</button>
+                  <button type="button" class="chip-btn photo-chip" data-photo-topic="阳光花园">🌻 阳光花园</button>
+                </div>
+              </div>
+
+              <div class="form-row-3">
+                <div class="field">
+                  <label for="photoAgeGroup">目标年龄段</label>
+                  <select id="photoAgeGroup" class="text-input">
+                    <option value="3-5">3-5 岁 (Pre-A1)</option>
+                    <option value="6-8" selected>6-8 岁 (A1)</option>
+                    <option value="9-12">9-12 岁 (A2)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="photoDifficulty">难度等级</label>
+                  <select id="photoDifficulty" class="text-input">
+                    <option value="beginner">基础 Beginner</option>
+                    <option value="intermediate" selected>进阶 Intermediate</option>
+                    <option value="advanced">挑战 Advanced</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="photoPageCount">绘本页数</label>
+                  <select id="photoPageCount" class="text-input">
+                    <option value="4">4 页</option>
+                    <option value="5" selected>5 页</option>
+                    <option value="6">6 页</option>
+                  </select>
+                </div>
+              </div>
+
+              <details class="trait-details">
+                <summary>🎛️ 卡通造型微调（可选，离线模式同样生效）</summary>
+                <div class="form-row-3" style="margin-top: 8px;">
+                  <div class="field">
+                    <label for="traitHairStyle">发型</label>
+                    <select id="traitHairStyle" class="text-input">
+                      <option value="bob">齐耳短发 Bob</option>
+                      <option value="short">利落短发 Short</option>
+                      <option value="twintails">双马尾 Twintails</option>
+                      <option value="curly">卷发 Curly</option>
+                      <option value="spiky">阳光刺猬头 Spiky</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="traitHairColor">发色</label>
+                    <input type="color" id="traitHairColor" class="text-input" value="#3b2820" />
+                  </div>
+                  <div class="field">
+                    <label for="traitOutfitColor">衣服主色</label>
+                    <input type="color" id="traitOutfitColor" class="text-input" value="#ff7a45" />
+                  </div>
+                </div>
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="traitHasGlasses" /> 戴小眼镜
+                </label>
+              </details>
+
+              <div id="characterCardPreview" class="character-preview-card hidden"></div>
+
+              <div id="photoProgressBar" class="pipeline-steps hidden">
+                <span data-step="1">1. 设计卡通形象</span>
+                <span data-step="2">2. 编写英文故事</span>
+                <span data-step="3">3. 绘制全书插画</span>
+                <span data-step="4">4. 完成绘本</span>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-secondary" id="designCharacterBtn">🎨 1. 先设计卡通形象</button>
+                <button class="btn btn-primary" id="generatePhotoBookBtn">✨ 2. 一键生成专属图文绘本</button>
+                <button class="btn btn-secondary hidden" id="savePhotoBookBtn">💾 保存并开始跟读 →</button>
+              </div>
+              <p id="photoErrorMsg" class="error-banner hidden"></p>
+            </div>
+
+            <!-- Mode B: Quick Topic Generator -->
+            <div id="topicGeneratorFormPanel" class="hidden">
+              <div class="card-head">
+                <h2>✨ 自动生成英文绘本</h2>
+                <p>输入主题、目标年龄段与难度，智能生成包含页码、句子、词汇难度和完整情节的绘本。</p>
+              </div>
+
+              <div class="field">
+                <label for="createTopic">绘本主题（中英文皆可）</label>
+                <input
+                  type="text"
+                  id="createTopic"
+                  class="text-input"
+                  placeholder="例如：太空探索、勇敢的小恐龙、Ocean Adventure"
+                />
+                <div class="topic-chips">
+                  <button type="button" class="chip-btn" data-topic="太空探索">🚀 太空探索</button>
+                  <button type="button" class="chip-btn" data-topic="森林小狐狸">🦊 森林小狐狸</button>
+                  <button type="button" class="chip-btn" data-topic="海底冒险">🐳 海底冒险</button>
+                  <button type="button" class="chip-btn" data-topic="快乐烘焙">🧁 快乐烘焙</button>
+                  <button type="button" class="chip-btn" data-topic="机器人实验室">🤖 机器人实验室</button>
+                  <button type="button" class="chip-btn" data-topic="冬日雪人">⛄ 冬日雪人</button>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="createAgeGroup">目标年龄段</label>
+                  <select id="createAgeGroup" class="text-input">
+                    <option value="3-5">3-5 岁（启蒙短句 · Pre-A1）</option>
+                    <option value="6-8" selected>6-8 岁（小学低中段 · A1）</option>
+                    <option value="9-12">9-12 岁（小学高段 · A2）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="createDifficulty">难度等级</label>
+                  <select id="createDifficulty" class="text-input">
+                    <option value="beginner">基础 Beginner（句式简短）</option>
+                    <option value="intermediate" selected>进阶 Intermediate（标准叙事）</option>
+                    <option value="advanced">挑战 Advanced（丰富描写）</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="createHero">主角英文名（可选）</label>
+                  <input type="text" id="createHero" class="text-input" placeholder="如：Leo / Mia（留空自动取名）" />
+                </div>
+                <div class="field">
+                  <label for="createPageCount">绘本页数</label>
+                  <select id="createPageCount" class="text-input">
+                    <option value="4">4 页（轻量阅读）</option>
+                    <option value="5" selected>5 页（标准情节）</option>
+                    <option value="6">6 页（完整故事）</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn btn-primary" id="generateBookBtn">✨ 立即生成绘本</button>
+                <button class="btn btn-secondary hidden" id="saveGeneratedBookBtn">💾 保存并开始跟读 →</button>
+              </div>
+              <p id="createErrorMsg" class="error-banner hidden"></p>
+            </div>
+          </div>
+
+          <div class="card preview-card">
+            <div class="card-head">
+              <h2>📖 绘本预览（图文分镜）</h2>
+              <p>每页均展示卡通插画、页码、故事情节、英文句子与词汇难度。</p>
+            </div>
+            <div id="createPreviewContainer" class="preview-empty">
+              上传孩子照片或填写主题，点击生成即可在这里查看完整图文绘本。
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Completion Modal -->
+  <div id="completionModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="completionTitle">
+    <div class="modal-card">
+      <div class="modal-trophy">🏆</div>
+      <h2 id="completionTitle">太棒了！整本绘本跟读通关！</h2>
+      <p id="completionSummary"></p>
+      <div class="modal-actions">
+        <button class="btn btn-secondary" id="modalStayBtn">留在本页复习</button>
+        <button class="btn btn-primary" id="modalLibraryBtn">返回书架选新书</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI Model Settings Modal -->
+  <div id="aiModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="aiModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-head-row">
+        <h2 id="aiModalTitle">🤖 世界大模型与访问设置</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeAiModalBtn">✕</button>
+      </div>
+      <p class="modal-desc">支持 Google Gemini、OpenAI GPT、Anthropic Claude、DeepSeek、OpenRouter 与自定义兼容接口；可用于生成绘本、AI 读音教练、逐句讲解与难度改编。</p>
+
+      <div id="serverProviderPills" class="provider-status-row"></div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="aiProviderSelect">大模型提供商</label>
+          <select id="aiProviderSelect" class="text-input"></select>
+        </div>
+        <div class="field">
+          <label for="aiModelSelect">预设模型</label>
+          <select id="aiModelSelect" class="text-input"></select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="aiCustomModelInput">自定义模型名（可选）</label>
+          <input type="text" id="aiCustomModelInput" class="text-input" placeholder="如 gemini-4-argon / gpt-4.1" />
+        </div>
+        <div class="field">
+          <label for="aiBaseUrlInput">自定义 Base URL（可选）</label>
+          <input type="text" id="aiBaseUrlInput" class="text-input" placeholder="如 https://api.deepseek.com/v1" />
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="aiApiKeyInput">个人 API Key（可选，仅存本机浏览器）</label>
+          <input type="password" id="aiApiKeyInput" class="text-input" placeholder="留空则使用服务端配置的 Key" />
+        </div>
+        <div class="field">
+          <label for="accessCodeInput">好友访问口令（若服务端开启）</label>
+          <input type="password" id="accessCodeInput" class="text-input" placeholder="输入分享人提供的口令" />
+        </div>
+      </div>
+
+      <p id="aiTestResultBox" class="ai-test-result hidden"></p>
+
+      <div class="modal-divider"></div>
+      <div class="modal-section-title">🎙️ ElevenLabs V4 声音引擎设置（100+ 语种 · 丰富语气 · 中英无缝混读）</div>
+      <div class="form-row-2">
+        <div class="field">
+          <label for="ttsEngineSelect">示范语音引擎</label>
+          <select id="ttsEngineSelect" class="text-input">
+            <option value="auto">自动优选（ElevenLabs V4 → Edge Neural）</option>
+            <option value="elevenlabs">优先 ElevenLabs V4</option>
+            <option value="edge">仅使用免费 Edge Neural</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="elevenLabsModelSelect">ElevenLabs 模型版本</label>
+          <select id="elevenLabsModelSelect" class="text-input">
+            <option value="eleven_v4">ElevenLabs V4（电影级绘本情感）</option>
+            <option value="eleven_v4_turbo">ElevenLabs V4 Turbo（低延迟实时）</option>
+            <option value="eleven_v3">ElevenLabs V3（高表现力兼容）</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row-2">
+        <div class="field">
+          <label for="elevenLabsKeyInput">个人 ElevenLabs API Key（可选，仅存本机）</label>
+          <input type="password" id="elevenLabsKeyInput" class="text-input" placeholder="留空则使用服务端 ELEVENLABS_API_KEY" />
+        </div>
+        <div class="field">
+          <label for="elevenLabsVoiceIdInput">自定义 Voice ID（可选）</label>
+          <input type="text" id="elevenLabsVoiceIdInput" class="text-input" placeholder="如专属克隆声音 ID（留空用预设）" />
+        </div>
+      </div>
+
+      <p id="elevenLabsTestResultBox" class="ai-test-result hidden"></p>
+
+      <div class="modal-actions modal-actions-wrap">
+        <button type="button" class="btn btn-secondary btn-sm" id="testAiConnBtn">🔌 测试大模型</button>
+        <button type="button" class="btn btn-secondary btn-sm" id="testElevenLabsBtn">🎙️ 测试 ElevenLabs V4</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="previewBilingualV4Btn">🎧 试听中英混读</button>
+        <button type="button" class="btn btn-primary" id="saveAiConfigBtn">保存配置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Friend Share Modal -->
+  <div id="shareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-card modal-card-wide">
+      <div class="modal-head-row">
+        <h2 id="shareModalTitle">📤 分享给朋友使用</h2>
+        <button type="button" class="btn btn-ghost btn-sm" id="closeShareModalBtn">✕</button>
+      </div>
+      <p class="modal-desc">同一 Wi-Fi 下朋友可用手机相机扫一扫直接打开；如需公网随时分享，部署到 Render / Fly.io / Railway 后会自动使用公网链接。</p>
+
+      <div class="share-mode-tabs">
+        <button type="button" class="btn btn-sm btn-primary" id="shareModeAppBtn">🔗 分享应用地址</button>
+        <button type="button" class="btn btn-sm btn-ghost" id="shareModeBookBtn">📖 分享当前绘本</button>
+      </div>
+
+      <div id="shareUrlSelectRow" class="field">
+        <label for="shareBaseUrlSelect">选择分享入口地址</label>
+        <select id="shareBaseUrlSelect" class="text-input"></select>
+      </div>
+
+      <div class="share-qr-stage">
+        <div id="shareQrBox" class="share-qr-box"></div>
+        <div class="share-link-col">
+          <label for="shareLinkOutput">可点击复制的分享链接：</label>
+          <input type="text" id="shareLinkOutput" class="text-input" readonly />
+          <div class="share-copy-row">
+            <button type="button" class="btn btn-primary btn-sm" id="copyShareLinkBtn">📋 复制链接</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="nativeShareBtn">📱 系统分享</button>
+          </div>
+          <p id="shareHintNote" class="share-note"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

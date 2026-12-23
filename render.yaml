@@ -1,0 +1,30 @@
+services:
+  - type: web
+    name: storysprout-read-aloud
+    runtime: docker
+    plan: free
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "3456"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: ELEVENLABS_MODEL
+        value: "eleven_v4"
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: "gemini-3.8-flash"
+      - key: GEMINI_IMAGE_MODEL
+        value: "gemini-3.1-flash-image"
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: DEEPSEEK_API_KEY
+        sync: false
+      - key: APP_ACCESS_CODE
+        sync: false

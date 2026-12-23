@@ -1,0 +1,14 @@
+{
+  "name": "storybook-read-aloud",
+  "version": "1.0.0",
+  "description": "Student-friendly English picture book read-aloud training app with sentence gating, import parser, and age-calibrated story generator.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

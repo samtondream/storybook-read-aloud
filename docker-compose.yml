@@ -1,0 +1,17 @@
+services:
+  storysprout:
+    build: .
+    container_name: storysprout-read-aloud
+    ports:
+      - "${PORT:-3456}:3456"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - storysprout_cache:/app/.cache
+      - storysprout_shares:/app/.data
+    restart: unless-stopped
+
+volumes:
+  storysprout_cache:
+  storysprout_shares:

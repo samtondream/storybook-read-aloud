@@ -1,0 +1,285 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		AA0000010000000000000001 /* StorySproutApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000001 /* StorySproutApp.swift */; };
+		AA0000010000000000000002 /* LocalStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000002 /* LocalStorage.swift */; };
+		AA0000010000000000000003 /* SpeechService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000003 /* SpeechService.swift */; };
+		AA0000010000000000000004 /* AppStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000004 /* AppStore.swift */; };
+		AA0000010000000000000005 /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000005 /* RootTabView.swift */; };
+		AA0000010000000000000006 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000006 /* LibraryView.swift */; };
+		AA0000010000000000000007 /* ReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000007 /* ReaderView.swift */; };
+		AA0000010000000000000008 /* StoryIllustrationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000008 /* StoryIllustrationView.swift */; };
+		AA0000010000000000000009 /* ImportBookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB0000010000000000000009 /* ImportBookView.swift */; };
+		AA000001000000000000000A /* GenerateBookView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000000A /* GenerateBookView.swift */; };
+		AA000001000000000000000B /* VoiceSettingsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000000B /* VoiceSettingsSheet.swift */; };
+		AA000001000000000000000D /* AIService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB000001000000000000000D /* AIService.swift */; };
+		AA000001000000000000000C /* StorySproutCore in Frameworks */ = {isa = PBXBuildFile; productRef = EE0000010000000000000001 /* StorySproutCore */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		BB0000010000000000000000 /* StorySprout.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = StorySprout.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BB0000010000000000000001 /* StorySproutApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StorySproutApp.swift; sourceTree = "<group>"; };
+		BB0000010000000000000002 /* LocalStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalStorage.swift; sourceTree = "<group>"; };
+		BB0000010000000000000003 /* SpeechService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechService.swift; sourceTree = "<group>"; };
+		BB0000010000000000000004 /* AppStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppStore.swift; sourceTree = "<group>"; };
+		BB0000010000000000000005 /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		BB0000010000000000000006 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		BB0000010000000000000007 /* ReaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReaderView.swift; sourceTree = "<group>"; };
+		BB0000010000000000000008 /* StoryIllustrationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryIllustrationView.swift; sourceTree = "<group>"; };
+		BB0000010000000000000009 /* ImportBookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImportBookView.swift; sourceTree = "<group>"; };
+		BB000001000000000000000A /* GenerateBookView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GenerateBookView.swift; sourceTree = "<group>"; };
+		BB000001000000000000000B /* VoiceSettingsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceSettingsSheet.swift; sourceTree = "<group>"; };
+		BB000001000000000000000D /* AIService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIService.swift; sourceTree = "<group>"; };
+		BB000001000000000000000C /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CC0000010000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA000001000000000000000C /* StorySproutCore in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		DD0000010000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				DD0000010000000000000002 /* StorySproutApp */,
+				DD0000010000000000000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		DD0000010000000000000002 /* StorySproutApp */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000010000000000000001 /* StorySproutApp.swift */,
+				BB000001000000000000000C /* Info.plist */,
+				DD0000010000000000000003 /* Services */,
+				DD0000010000000000000004 /* ViewModels */,
+				DD0000010000000000000005 /* Views */,
+			);
+			path = StorySproutApp;
+			sourceTree = "<group>";
+		};
+		DD0000010000000000000003 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000010000000000000002 /* LocalStorage.swift */,
+				BB0000010000000000000003 /* SpeechService.swift */,
+				BB000001000000000000000D /* AIService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		DD0000010000000000000004 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000010000000000000004 /* AppStore.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		DD0000010000000000000005 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000010000000000000005 /* RootTabView.swift */,
+				BB0000010000000000000006 /* LibraryView.swift */,
+				BB0000010000000000000007 /* ReaderView.swift */,
+				BB0000010000000000000008 /* StoryIllustrationView.swift */,
+				BB0000010000000000000009 /* ImportBookView.swift */,
+				BB000001000000000000000A /* GenerateBookView.swift */,
+				BB000001000000000000000B /* VoiceSettingsSheet.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		DD0000010000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BB0000010000000000000000 /* StorySprout.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		FF0000010000000000000001 /* StorySprout */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 110000010000000000000003 /* Build configuration list for PBXNativeTarget "StorySprout" */;
+			buildPhases = (
+				CC0000010000000000000002 /* Sources */,
+				CC0000010000000000000001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = StorySprout;
+			packageProductDependencies = (
+				EE0000010000000000000001 /* StorySproutCore */,
+			);
+			productName = StorySprout;
+			productReference = BB0000010000000000000000 /* StorySprout.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		220000010000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = 110000010000000000000001 /* Build configuration list for PBXProject "StorySprout" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = zh-Hans;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = DD0000010000000000000001;
+			packageReferences = (
+				EE0000010000000000000002 /* XCLocalSwiftPackageReference "StorySproutCore" */,
+			);
+			productRefGroup = DD0000010000000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				FF0000010000000000000001 /* StorySprout */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CC0000010000000000000002 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA0000010000000000000001 /* StorySproutApp.swift in Sources */,
+				AA0000010000000000000002 /* LocalStorage.swift in Sources */,
+				AA0000010000000000000003 /* SpeechService.swift in Sources */,
+				AA0000010000000000000004 /* AppStore.swift in Sources */,
+				AA0000010000000000000005 /* RootTabView.swift in Sources */,
+				AA0000010000000000000006 /* LibraryView.swift in Sources */,
+				AA0000010000000000000007 /* ReaderView.swift in Sources */,
+				AA0000010000000000000008 /* StoryIllustrationView.swift in Sources */,
+				AA0000010000000000000009 /* ImportBookView.swift in Sources */,
+				AA000001000000000000000A /* GenerateBookView.swift in Sources */,
+				AA000001000000000000000B /* VoiceSettingsSheet.swift in Sources */,
+				AA000001000000000000000D /* AIService.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		110000010000000000000011 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		110000010000000000000012 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_VERSION = 5.0;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+			name = Release;
+		};
+		110000010000000000000021 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = StorySproutApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.storysprout.readaloud;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		110000010000000000000022 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = StorySproutApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.storysprout.readaloud;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		110000010000000000000001 /* Build configuration list for PBXProject "StorySprout" */ = {
+			isa = XCBuildConfigurationList;
+			buildConfigurations = (
+				110000010000000000000011 /* Debug */,
+				110000010000000000000012 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		110000010000000000000003 /* Build configuration list for PBXNativeTarget "StorySprout" */ = {
+			isa = XCBuildConfigurationList;
+			buildConfigurations = (
+				110000010000000000000021 /* Debug */,
+				110000010000000000000022 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		EE0000010000000000000002 /* XCLocalSwiftPackageReference "StorySproutCore" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = StorySproutCore;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		EE0000010000000000000001 /* StorySproutCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = StorySproutCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+
+	};
+	rootObject = 220000010000000000000001 /* Project object */;
+}
